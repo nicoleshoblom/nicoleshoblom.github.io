@@ -1,0 +1,76 @@
+---
+// A card with a playable song right in the tile (no detail page).
+// Sized to sit alongside SectionCard inside <div class="section-cards">.
+interface Props {
+    title: string;
+    src: string;
+    icon?: string;
+}
+
+const { title, src, icon = '♪' } = Astro.props;
+---
+
+<div class="song-card">
+    <div class="song-card-tile">
+        <div class="song-card-icon" aria-hidden="true">{icon}</div>
+        <audio class="song-card-audio" controls preload="metadata" aria-label={title}>
+            <source src={src} type="audio/mpeg" />
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <h2 class="song-card-title">{title}</h2>
+</div>
+
+<script>
+    // Only one song plays at a time.
+    document.addEventListener('play', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLAudioElement) || !target.classList.contains('song-card-audio')) return;
+        document.querySelectorAll<HTMLAudioElement>('audio.song-card-audio').forEach((a) => {
+            if (a !== target) a.pause();
+        });
+    }, true);
+</script>
+
+<style>
+    .song-card-tile {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        aspect-ratio: 4 / 3;
+        background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+    .song-card-icon {
+        font-size: 5rem;
+        line-height: 1;
+    }
+    .song-card-audio {
+        width: 100%;
+        max-width: 340px;
+    }
+    .song-card-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 1.2rem;
+        text-align: center;
+        margin: 12px 0 0 0;
+    }
+    /* Mobile: full-bleed tiles, matching SectionCard */
+    @media (max-width: 600px) {
+        .song-card-tile {
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .song-card-title {
+            padding: 0 16px;
+        }
+    }
+</style>

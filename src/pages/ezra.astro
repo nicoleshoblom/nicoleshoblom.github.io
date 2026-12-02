@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionCard from '../components/SectionCard.astro';
+import SongCard from '../components/SongCard.astro';
 import recitalThumbnail from '../assets/ezra/y1-t1-recital/thumbnail.jpg';
 import starOfWeekCover from '../assets/ezra/y1-t1-star-of-week/pic01.jpg';
 const PageTitle = "Ezra";
@@ -20,6 +21,16 @@ const PageTitle = "Ezra";
             href="/ezra/y1-t1-star-of-week/"
             image={starOfWeekCover}
             alt="Ezra's Y1 T1 Star of the Week"
+        />
+        <SongCard
+            title="The Reindeer Twist"
+            src="/audio/the-reindeer-twist.mp3"
+            icon="🦌"
+        />
+        <SongCard
+            title="All Around the World"
+            src="/audio/all-around-the-world.mp3"
+            icon="🌍"
         />
     </div>
 </BaseLayout>
