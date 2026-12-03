@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionCard from '../components/SectionCard.astro';
 import SongCard from '../components/SongCard.astro';
+import artCover from '../assets/ezra/art-2026-12-03/pic01.jpg';
 import recitalThumbnail from '../assets/ezra/y1-t1-recital/thumbnail.jpg';
 import starOfWeekCover from '../assets/ezra/y1-t1-star-of-week/pic01.jpg';
 const PageTitle = "Ezra";
@@ -31,6 +32,12 @@ const PageTitle = "Ezra";
             title="All Around the World"
             src="/audio/all-around-the-world.mp3"
             icon="🌍"
+        />
+        <SectionCard
+            title="Art, scan date 12/3/2026"
+            href="/ezra/art-2026-12-03/"
+            image={artCover}
+            alt="Ezra's drawings"
         />
     </div>
 </BaseLayout>
