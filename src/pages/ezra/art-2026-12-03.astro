@@ -8,7 +8,7 @@ const images = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../.
     .map(([, mod]) => mod.default);
 ---
 
-<BaseLayout PageTitle={PageTitle} noindex>
+<BaseLayout PageTitle={PageTitle} headerTitle="Ezra Shoblom" noindex>
     <div class="detail-page">
         <a href="/ezra/" class="back-link">&larr; Back to Ezra</a>
         <h2>Art, scan date 12/3/2026</h2>

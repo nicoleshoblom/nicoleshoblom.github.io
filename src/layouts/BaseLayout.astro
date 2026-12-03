@@ -1,5 +1,5 @@
 ---
-const { PageTitle, noindex = false } = Astro.props
+const { PageTitle, noindex = false, headerTitle } = Astro.props
 //refactor base layout by creating separate style file and components files
 ---
 
@@ -422,7 +422,7 @@ const { PageTitle, noindex = false } = Astro.props
                 <a href="/blog/" class="nav-link">Blog</a>
             </div>
 			<div class="hamburger" onclick="toggleDropdown()">&#9776;</div>
-            <div class="title">N<span class="kern-ic">i</span>cole Shoblom</div>
+            <div class="title">{headerTitle ?? <Fragment>N<span class="kern-ic">i</span>cole Shoblom</Fragment>}</div>
             <div class="icon-carousel">
                 <button class="icon-arrow left" aria-label="Previous icon">
                     ‹
