@@ -1,36 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionCard from '../components/SectionCard.astro';
+import flumeThumbnail from '../assets/atticus/flume-ride/thumbnail.jpg';
+import artCover from '../assets/atticus/art-2026-12-03/pic01.jpg';
 const PageTitle = "Atticus";
 ---
 
 <BaseLayout PageTitle={PageTitle} noindex>
-    <div class="video-page">
-        <h2>Flume Ride at Gyeongju World</h2>
-        <video class="video-player" controls playsinline preload="metadata">
-            <source src="/videos/atticus-show-and-tell.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-        </video>
+    <h1 class="page-title">Atticus</h1>
+    <div class="section-cards">
+        <SectionCard
+            title="Flume Ride at Gyeongju World"
+            href="/atticus/flume-ride/"
+            image={flumeThumbnail}
+            alt="Atticus on the flume ride at Gyeongju World"
+        />
+        <SectionCard
+            title="Art, scan date 12/3/2026"
+            href="/atticus/art-2026-12-03/"
+            image={artCover}
+            alt="Atticus's stick man drawings"
+        />
     </div>
 </BaseLayout>
 <style>
-    .video-page {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 10px 16px 40px 16px;
-    }
-    .video-page h2 {
+    .page-title {
         font-family: 'Poppins', sans-serif;
         font-weight: 600;
-        font-size: 1.4rem;
+        font-size: 2rem;
         text-align: center;
-        margin: 20px 0 16px 0;
+        margin: 0;
+        padding: 24px 16px 8px 16px;
+        /* Stays just below the fixed site header while scrolling */
+        position: sticky;
+        top: 60px;
+        z-index: 10;
+        background-color: whitesmoke;
     }
-    .video-player {
-        display: block;
-        width: 100%;
-        max-width: 854px;
+    .section-cards {
+        max-width: 1200px;
         margin: 0 auto;
-        border-radius: 8px;
-        background-color: #000;
+        padding: 16px 16px 40px 16px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 400px));
+        justify-content: center;
+        gap: 28px;
+    }
+    /* Mobile: no side padding so the card images run edge to edge */
+    @media (max-width: 600px) {
+        .section-cards {
+            padding-left: 0;
+            padding-right: 0;
+            grid-template-columns: 100%;
+        }
     }
 </style>

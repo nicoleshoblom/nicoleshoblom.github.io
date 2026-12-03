@@ -1,0 +1,158 @@
+---
+// Image carousel styled like the blog-post carousel (coral arrows + dots).
+// Each image is scaled to fit entirely within the viewport — never cropped.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+    images: ImageMetadata[];
+    altPrefix: string;
+}
+
+const { images, altPrefix } = Astro.props;
+---
+
+<div class="photo-carousel">
+    <div class="pc-viewport">
+        <div class="pc-track">
+            {images.map((image, index) => (
+                <div class="pc-item">
+                    <Image
+                        src={image}
+                        alt={`${altPrefix} ${index + 1}`}
+                        width={1600}
+                        format="jpg"
+                        class="pc-image"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                </div>
+            ))}
+        </div>
+    </div>
+    {images.length > 1 && (
+        <div class="pc-controls">
+            <button class="pc-button pc-prev" type="button" aria-label="Previous image">❮</button>
+            <div class="pc-indicators">
+                {images.map((_, index) => (
+                    <button
+                        type="button"
+                        class={`pc-dot ${index === 0 ? 'active' : ''}`}
+                        data-index={index}
+                        aria-label={`Show image ${index + 1}`}
+                    />
+                ))}
+            </div>
+            <button class="pc-button pc-next" type="button" aria-label="Next image">❯</button>
+        </div>
+    )}
+</div>
+
+<script>
+    document.querySelectorAll<HTMLElement>('.photo-carousel').forEach((carousel) => {
+        const track = carousel.querySelector<HTMLElement>('.pc-track');
+        const dots = Array.from(carousel.querySelectorAll<HTMLElement>('.pc-dot'));
+        const count = carousel.querySelectorAll('.pc-item').length;
+        if (!track || count < 2) return;
+        let current = 0;
+
+        const show = (i: number) => {
+            current = (i + count) % count;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            dots.forEach((d, n) => d.classList.toggle('active', n === current));
+        };
+
+        carousel.querySelector('.pc-prev')?.addEventListener('click', () => show(current - 1));
+        carousel.querySelector('.pc-next')?.addEventListener('click', () => show(current + 1));
+        dots.forEach((d, n) => d.addEventListener('click', () => show(n)));
+
+        // Swipe on touch screens
+        let startX = 0;
+        track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        track.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+        });
+
+        // Arrow keys
+        carousel.tabIndex = 0;
+        carousel.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') show(current - 1);
+            if (e.key === 'ArrowRight') show(current + 1);
+        });
+    });
+</script>
+
+<style>
+    .photo-carousel {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        outline: none;
+    }
+    .pc-viewport {
+        overflow: hidden;
+    }
+    .pc-track {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+    .pc-item {
+        flex-shrink: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* Room for the site header, title and controls */
+        height: calc(100vh - 230px);
+        min-height: 300px;
+    }
+    .pc-image {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+    /* Controls match the blog-post carousel */
+    .pc-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 10px 0;
+        gap: 10px;
+    }
+    .pc-button {
+        background-color: coral;
+        color: white;
+        border: none;
+        padding: 5px 5px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .pc-button:hover {
+        background-color: darkorange;
+    }
+    .pc-indicators {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+    .pc-dot {
+        width: 5px;
+        height: 5px;
+        padding: 0;
+        border: none;
+        background-color: #ccc;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    .pc-dot.active {
+        background-color: coral;
+    }
+    .pc-dot:hover {
+        background-color: darkorange;
+    }
+</style>

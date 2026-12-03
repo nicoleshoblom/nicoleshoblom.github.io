@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoCarousel from '../../components/PhotoCarousel.astro';
+import type { ImageMetadata } from 'astro';
+const PageTitle = "Atticus - Art, scan date 12/3/2026";
+const images = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../../assets/atticus/art-2026-12-03/*.jpg', { eager: true }))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, mod]) => mod.default);
+---
+
+<BaseLayout PageTitle={PageTitle} noindex>
+    <div class="detail-page">
+        <a href="/atticus/" class="back-link">&larr; Back to Atticus</a>
+        <h2>Art, scan date 12/3/2026</h2>
+        <PhotoCarousel images={images} altPrefix="Atticus drawing" />
+    </div>
+</BaseLayout>
+<style>
+    .detail-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 10px 16px 40px 16px;
+    }
+    .detail-page h2 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 1.4rem;
+        text-align: center;
+        margin: 12px 0 16px 0;
+    }
+    .back-link {
+        display: inline-block;
+        margin-top: 10px;
+        font-family: 'Poppins', sans-serif;
+        color: inherit;
+    }
+</style>
